@@ -125,7 +125,7 @@ export function ShopPage() {
       <section className="border-b border-black/5 bg-[#faf9f7]">
         <div className="container-page py-14 md:py-20">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#666666]">
-            LUMA Collection
+            Stof Store Collection
           </p>
           <h1 className="mt-4 text-[40px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[56px]">
             {pageTitle}

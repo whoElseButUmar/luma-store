@@ -27,13 +27,13 @@ export function AboutPage() {
         <div className="container-page grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20">
           <div className="max-w-[560px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#666666]">
-              About LUMA
+              About Stof Store
             </p>
             <h1 className="mt-4 text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#111111] sm:text-[60px]">
               A calmer way to get dressed.
             </h1>
             <p className="mt-6 text-base leading-8 text-[#666666] sm:text-lg">
-              LUMA was created for women who want style without the noise. We believe the best pieces are the ones you reach for again and again — because they fit well, feel good, and look effortless.
+              Stof Store was created for women who want style without the noise. We believe the best pieces are the ones you reach for again and again — because they fit well, feel good, and look effortless.
             </p>
           </div>
           <div className="overflow-hidden rounded-[28px] bg-[#eae7e2]">
@@ -58,7 +58,7 @@ export function AboutPage() {
           </div>
           <div className="space-y-6 text-base leading-8 text-[#666666]">
             <p>
-              LUMA started with a simple idea: getting dressed shouldn’t feel complicated. Too many choices, too many trends, too many pieces that only work once. We wanted something different.
+              Stof Store started with a simple idea: getting dressed shouldn’t feel complicated. Too many choices, too many trends, too many pieces that only work once. We wanted something different.
             </p>
             <p>
               So we built a collection around modern essentials — pieces with clean lines, beautiful fabrics, and a timeless feel. The kind of clothes that make you feel confident the moment you put them on.

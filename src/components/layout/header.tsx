@@ -38,7 +38,7 @@ export function Header() {
 
           <Link to="/" className="flex items-center gap-2" aria-label={t('nav.home')}>
             <span className="text-[28px] font-semibold tracking-[-0.04em] text-[#111111]">
-              LUMA
+              Stof Store
             </span>
           </Link>
 
@@ -109,7 +109,7 @@ export function Header() {
           <div className="border-b border-black/5 bg-white">
             <div className="container-page flex h-[72px] items-center justify-between">
               <span className="text-[28px] font-semibold tracking-[-0.04em] text-[#111111]">
-                LUMA
+                Stof Store
               </span>
               <button
                 type="button"

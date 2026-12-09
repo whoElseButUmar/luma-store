@@ -83,7 +83,7 @@ export function CheckoutPage() {
     setIsPlacingOrder(true);
     setErrorMessage('');
 
-    const orderId = `LUMA-${Date.now().toString().slice(-6)}`;
+    const orderId = `STOF-${Date.now().toString().slice(-6)}`;
 
     const orderLines = cartItems.flatMap((item) => {
       const product = products.find((candidate) => {

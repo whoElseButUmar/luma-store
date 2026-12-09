@@ -39,7 +39,7 @@ export function Footer() {
       <div className="container-page py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <p className="text-[30px] font-semibold tracking-[-0.04em] text-[#111111] dark:text-zinc-100">LUMA</p>
+            <p className="text-[30px] font-semibold tracking-[-0.04em] text-[#111111] dark:text-zinc-100">STOF</p>
             <p className="mt-4 max-w-[320px] text-sm leading-7 text-[#666666] dark:text-zinc-400">
               {t('footer.brandText')}
             </p>

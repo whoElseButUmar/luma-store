@@ -249,7 +249,7 @@ export function HomePage() {
           </div>
           <div className="max-w-[520px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#666666]">
-              The LUMA promise
+              The Stof Store promise
             </p>
             <h2 className="mt-4 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#111111] sm:text-[48px]">
               Less noise.
@@ -335,7 +335,7 @@ export function HomePage() {
         <div className="container-page relative">
           <div className="max-w-[560px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-white/80">
-              Join the LUMA world
+              Join the Stof Store world
             </p>
             <h2 className="mt-4 text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[52px]">
               Get 10% off your first order.

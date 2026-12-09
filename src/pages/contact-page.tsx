@@ -56,7 +56,7 @@ export function ContactPage() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-[#111111]">{t('contact.email')}</p>
-                <p className="mt-2 text-sm leading-7 text-[#666666]">hello@luma.store</p>
+                <p className="mt-2 text-sm leading-7 text-[#666666]">hello@stof.store</p>
                 <p className="text-sm leading-7 text-[#666666]">{t('contact.emailText')}</p>
               </div>
             </div>
