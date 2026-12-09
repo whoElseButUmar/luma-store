@@ -3,6 +3,7 @@ import { Mail, MapPin, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/features/language/language-context';
 
 type ContactForm = {
   name: string;
@@ -17,6 +18,7 @@ const emptyForm: ContactForm = {
 };
 
 export function ContactPage() {
+  const { t } = useLanguage();
   const [form, setForm] = useState<ContactForm>(emptyForm);
   const [isSent, setIsSent] = useState(false);
 
@@ -53,9 +55,9 @@ export function ContactPage() {
                 <Mail className="h-5 w-5 text-[#111111]" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#111111]">Email</p>
+                <p className="text-sm font-semibold text-[#111111]">{t('contact.email')}</p>
                 <p className="mt-2 text-sm leading-7 text-[#666666]">hello@luma.store</p>
-                <p className="text-sm leading-7 text-[#666666]">We usually reply within 24 hours.</p>
+                <p className="text-sm leading-7 text-[#666666]">{t('contact.emailText')}</p>
               </div>
             </div>
             <div className="flex gap-4">
@@ -63,9 +65,9 @@ export function ContactPage() {
                 <Clock className="h-5 w-5 text-[#111111]" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#111111]">Working hours</p>
-                <p className="mt-2 text-sm leading-7 text-[#666666]">Monday – Friday: 9:00 – 18:00</p>
-                <p className="text-sm leading-7 text-[#666666]">Saturday: 10:00 – 14:00</p>
+                <p className="text-sm font-semibold text-[#111111]">{t('contact.hours')}</p>
+                <p className="mt-2 text-sm leading-7 text-[#666666]">{t('contact.hoursWeek')}</p>
+                <p className="text-sm leading-7 text-[#666666]">{t('contact.hoursSat')}</p>
               </div>
             </div>
             <div className="flex gap-4">
@@ -73,9 +75,9 @@ export function ContactPage() {
                 <MapPin className="h-5 w-5 text-[#111111]" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#111111]">Location</p>
-                <p className="mt-2 text-sm leading-7 text-[#666666]">Casablanca, Morocco</p>
-                <p className="text-sm leading-7 text-[#666666]">Serving customers everywhere.</p>
+                <p className="text-sm font-semibold text-[#111111]">{t('contact.location')}</p>
+                <p className="mt-2 text-sm leading-7 text-[#666666]">{t('contact.locationCity')}</p>
+                <p className="text-sm leading-7 text-[#666666]">{t('contact.locationText')}</p>
               </div>
             </div>
           </div>
@@ -119,19 +121,19 @@ export function ContactPage() {
               }}
             >
               <div className="grid gap-2">
-                <Label htmlFor="name">Name</Label>
+                <Label htmlFor="name">{t('contact.name')}</Label>
                 <Input
                   id="name"
                   value={form.name}
                   onChange={(event) => {
                     updateField('name', event.target.value);
                   }}
-                  placeholder="Your name"
+                  placeholder={t('contact.yourName')}
                   required
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="contactEmail">Email</Label>
+                <Label htmlFor="contactEmail">{t('contact.email')}</Label>
                 <Input
                   id="contactEmail"
                   type="email"
@@ -144,14 +146,14 @@ export function ContactPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="message">Message</Label>
+                <Label htmlFor="message">{t('contact.message')}</Label>
                 <textarea
                   id="message"
                   value={form.message}
                   onChange={(event) => {
                     updateField('message', event.target.value);
                   }}
-                  placeholder="How can we help?"
+                  placeholder={t('contact.howCanWeHelp')}
                   required
                   rows={6}
                   className="w-full rounded-3xl border border-[hsl(var(--input))] bg-white px-4 py-3 text-sm text-[#111111] outline-none transition-colors placeholder:text-[#888888] focus:border-[#111111] focus:ring-1 focus:ring-[#111111]"

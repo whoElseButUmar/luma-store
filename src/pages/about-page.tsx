@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/features/language/language-context';
 
 const values = [
   {
@@ -21,6 +22,7 @@ const values = [
 ];
 
 export function AboutPage() {
+  const { t } = useLanguage();
   return (
     <div className="pb-20 md:pb-28">
       <section className="bg-[#f5f2ee]">

@@ -4,6 +4,7 @@ import { products, featuredProductIds, categoryLabels } from '@/features/product
 import type { ProductCategory } from '@/features/products/types';
 import { ProductCard } from '@/components/product/product-card';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/features/language/language-context';
 
 const categoryCards: Array<{
   category: ProductCategory;
@@ -45,8 +46,8 @@ const perks = [
   },
   {
     icon: ShieldCheck,
-    title: 'Secure payment',
-    description: 'Your information is protected at every step.',
+    title: 'Confirm on WhatsApp',
+    description: 'Place your order on the site, then confirm the details with us on WhatsApp.',
   },
   {
     icon: Sparkles,
@@ -56,6 +57,7 @@ const perks = [
 ];
 
 export function HomePage() {
+  const { t } = useLanguage();
   const featuredProducts = products.filter((product) => {
     return featuredProductIds.includes(product.id);
   });
@@ -70,7 +72,7 @@ export function HomePage() {
         <div className="container-page grid min-h-[calc(100vh-112px)] items-center gap-10 py-10 lg:grid-cols-[0.95fr_1.05fr] lg:py-0">
           <div className="relative z-10 max-w-[620px] py-6 lg:py-16">
             <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#666666]">
-              Spring / Summer 2026
+              {t('home.kicker')}
             </p>
             <h1 className="mt-6 text-[44px] font-semibold leading-[0.98] tracking-[-0.045em] text-[#111111] sm:text-[60px] lg:text-[76px]">
               Elegance in
@@ -97,15 +99,15 @@ export function HomePage() {
             <div className="mt-14 flex gap-10 border-t border-black/10 pt-8">
               <div>
                 <p className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">12k+</p>
-                <p className="mt-1 text-sm text-[#666666]">Happy customers</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('home.statCustomers')}</p>
               </div>
               <div>
                 <p className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">100%</p>
-                <p className="mt-1 text-sm text-[#666666]">Quality materials</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('home.statQuality')}</p>
               </div>
               <div>
                 <p className="text-2xl font-semibold tracking-[-0.03em] text-[#111111]">30d</p>
-                <p className="mt-1 text-sm text-[#666666]">Easy returns</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('home.statReturns')}</p>
               </div>
             </div>
           </div>
@@ -122,7 +124,7 @@ export function HomePage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#666666]">
                   The Linen Edit
                 </p>
-                <p className="mt-2 text-sm font-medium text-[#111111]">Light. Natural. Timeless.</p>
+                <p className="mt-2 text-sm font-medium text-[#111111]">{t('home.linenEditSub')}</p>
               </div>
             </div>
           </div>
@@ -171,7 +173,7 @@ export function HomePage() {
                       <p className="text-xl font-medium tracking-[-0.02em] text-white">
                         {card.label}
                       </p>
-                      <p className="mt-1 text-sm text-white/80">Shop now</p>
+                      <p className="mt-1 text-sm text-white/80">{t('home.shopNow')}</p>
                     </div>
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#111111] transition-transform duration-200 group-hover:translate-x-1">
                       <ArrowRight className="h-4 w-4" />
@@ -232,7 +234,7 @@ export function HomePage() {
               Every item is thoughtfully selected for its quality, comfort, and timeless appeal. No trends that fade. Just style that feels like you.
             </p>
             <Button className="mt-10 rounded-full px-8" size="lg" asChild>
-              <Link to="/about">Learn more about us</Link>
+              <Link to="/about">{t('home.learnMore')}</Link>
             </Button>
           </div>
         </div>
@@ -315,7 +317,7 @@ export function HomePage() {
             >
               <input
                 type="email"
-                placeholder="Enter your email"
+                placeholder={t('home.emailPlaceholder')}
                 aria-label="Email address"
                 className="h-12 min-w-0 flex-1 rounded-full border border-white/30 bg-white/10 px-5 text-sm text-white placeholder:text-white/70 outline-none backdrop-blur focus:border-white/70"
               />

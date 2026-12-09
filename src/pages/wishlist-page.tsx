@@ -3,8 +3,10 @@ import { useCart } from '@/features/cart/cart-context';
 import { products } from '@/features/products/catalog';
 import { ProductCard } from '@/components/product/product-card';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/features/language/language-context';
 
 export function WishlistPage() {
+  const { t } = useLanguage();
   const { wishlistIds } = useCart();
   const wishlistProducts = products.filter((product) => {
     return wishlistIds.includes(product.id);
@@ -36,7 +38,7 @@ export function WishlistPage() {
               Save your favorite pieces and they’ll appear here.
             </p>
             <Button className="mt-8 rounded-full px-8" asChild>
-              <Link to="/shop">Discover products</Link>
+              <Link to="/shop">{t('wishlist.discover')}</Link>
             </Button>
           </div>
         ) : (

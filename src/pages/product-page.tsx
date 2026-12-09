@@ -6,8 +6,10 @@ import { useCart } from '@/features/cart/cart-context';
 import { formatPrice, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/product/product-card';
+import { useLanguage } from '@/features/language/language-context';
 
 export function ProductPage() {
+  const { t } = useLanguage();
   const { productId } = useParams();
   const { addToCart, toggleWishlist, isInWishlist } = useCart();
 
@@ -36,7 +38,7 @@ export function ProductPage() {
           The item may have been removed or the link may be incorrect.
         </p>
         <Button className="mt-8 rounded-full px-8" asChild>
-          <Link to="/shop">Back to shop</Link>
+          <Link to="/shop">{t('product.backToShop')}</Link>
         </Button>
       </div>
     );
@@ -161,7 +163,7 @@ export function ProductPage() {
             <div className="h-4 w-px bg-black/10" />
             <p className="text-sm text-[#666666]">
               ★ {product.rating.toFixed(1)}{' '}
-              <span className="text-[#888888]">({product.reviewCount} reviews)</span>
+              <span className="text-[#888888]">({product.reviewCount} {t('product.reviews')})</span>
             </p>
           </div>
 
@@ -173,7 +175,7 @@ export function ProductPage() {
             <div>
               <div className="flex items-center justify-between gap-4">
                 <p className="text-sm font-medium text-[#111111]">
-                  Color: <span className="font-normal text-[#666666]">{activeColor}</span>
+                  {t('product.color')}: <span className="font-normal text-[#666666]">{activeColor}</span>
                 </p>
               </div>
               <div className="mt-3 flex flex-wrap gap-3">
@@ -211,7 +213,7 @@ export function ProductPage() {
 
             <div>
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm font-medium text-[#111111]">Size</p>
+                <p className="text-sm font-medium text-[#111111]">{t('product.size')}</p>
                 <Link to="/faq" className="text-sm text-[#666666] underline underline-offset-4">
                   Size guide
                 </Link>
@@ -245,7 +247,7 @@ export function ProductPage() {
             </div>
 
             <div>
-              <p className="text-sm font-medium text-[#111111]">Quantity</p>
+              <p className="text-sm font-medium text-[#111111]">{t('product.quantity')}</p>
               <div className="mt-3 inline-flex items-center rounded-full border border-black/15 bg-white p-1">
                 <button
                   type="button"
@@ -299,28 +301,28 @@ export function ProductPage() {
             <div className="flex gap-3">
               <Truck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#111111]" />
               <div>
-                <p className="text-sm font-medium text-[#111111]">Free shipping</p>
-                <p className="mt-1 text-sm text-[#666666]">On orders over $100. Delivered in 3–7 business days.</p>
+                <p className="text-sm font-medium text-[#111111]">{t('product.freeShipping')}</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('product.freeShippingText')}</p>
               </div>
             </div>
             <div className="flex gap-3">
               <RotateCcw className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#111111]" />
               <div>
-                <p className="text-sm font-medium text-[#111111]">Easy returns</p>
-                <p className="mt-1 text-sm text-[#666666]">30-day returns. No questions asked.</p>
+                <p className="text-sm font-medium text-[#111111]">{t('product.easyReturns')}</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('product.easyReturnsText')}</p>
               </div>
             </div>
             <div className="flex gap-3">
               <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#111111]" />
               <div>
-                <p className="text-sm font-medium text-[#111111]">Secure checkout</p>
-                <p className="mt-1 text-sm text-[#666666]">Your payment information is handled safely.</p>
+                <p className="text-sm font-medium text-[#111111]">Confirm on WhatsApp</p>
+                <p className="mt-1 text-sm text-[#666666]">No online payment here. You place the order and confirm it with us on WhatsApp.</p>
               </div>
             </div>
           </div>
 
           <div className="mt-10 border-t border-black/5 pt-8">
-            <p className="text-sm font-semibold text-[#111111]">Details</p>
+            <p className="text-sm font-semibold text-[#111111]">{t('product.details')}</p>
             <ul className="mt-4 space-y-3">
               {product.details.map((detail) => {
                 return (

@@ -4,8 +4,10 @@ import { useCart } from '@/features/cart/cart-context';
 import { products } from '@/features/products/catalog';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/features/language/language-context';
 
 export function CartDrawer() {
+  const { t } = useLanguage();
   const {
     cartItems,
     cartSubtotalInCents,
@@ -23,24 +25,24 @@ export function CartDrawer() {
     <div className="fixed inset-0 z-50">
       <button
         type="button"
-        className="absolute inset-0 bg-black/35"
-        aria-label="Close cart"
+        className="absolute inset-0 bg-black/35 dark:bg-black/60"
+        aria-label={t('nav.closeMenu')}
         onClick={closeCart}
       />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-black/5 px-6 py-5">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl dark:bg-zinc-950 dark:text-zinc-100">
+        <div className="flex items-center justify-between border-b border-black/5 px-6 py-5 dark:border-white/10">
           <div>
-            <p className="text-lg font-semibold tracking-[-0.02em] text-[#111111]">Your bag</p>
-            <p className="mt-1 text-sm text-[#666666]">
+            <p className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-zinc-100">{t('cart.yourBag')}</p>
+            <p className="mt-1 text-sm text-[#666666] dark:text-zinc-400">
               {cartItems.length === 0
                 ? 'Your bag is empty.'
-                : `${cartItems.length} item${cartItems.length > 1 ? 's' : ''} in your bag`}
+                : `${cartItems.length} ${cartItems.length === 1 ? t('shop.product') : t('shop.products')}`}
             </p>
           </div>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-            aria-label="Close cart drawer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus-visible:ring-zinc-100"
+            aria-label={t('nav.closeMenu')}
             onClick={closeCart}
           >
             <X className="h-5 w-5" />
@@ -53,12 +55,12 @@ export function CartDrawer() {
               <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f7f7f7]">
                 <ShoppingBag className="h-7 w-7 text-[#666666]" />
               </div>
-              <p className="mt-5 text-lg font-medium text-[#111111]">Nothing here yet</p>
+              <p className="mt-5 text-lg font-medium text-[#111111]">{t('cart.emptyTitle')}</p>
               <p className="mt-2 max-w-[260px] text-sm leading-6 text-[#666666]">
                 Discover something you love and it will show up here.
               </p>
               <Button className="mt-6" onClick={closeCart} asChild>
-                <Link to="/shop">Start shopping</Link>
+                <Link to="/shop">{t('cart.continueShopping')}</Link>
               </Button>
             </div>
           ) : (
@@ -150,20 +152,20 @@ export function CartDrawer() {
         {cartItems.length > 0 ? (
           <div className="border-t border-black/5 px-6 py-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-[#666666]">Subtotal</span>
+              <span className="text-sm text-[#666666]">{t('cart.subtotal')}</span>
               <span className="text-base font-semibold text-[#111111]">
                 {formatPrice(cartSubtotalInCents)}
               </span>
             </div>
             <p className="mt-2 text-xs leading-5 text-[#777777]">
-              Shipping and taxes are calculated at checkout.
+              Shipping is calculated at checkout. You will confirm the order on WhatsApp.
             </p>
             <div className="mt-5 flex flex-col gap-3">
               <Button className="w-full" size="lg" onClick={closeCart} asChild>
-                <Link to="/checkout">Checkout</Link>
+                <Link to="/checkout">Confirm on WhatsApp</Link>
               </Button>
               <Button variant="outline" className="w-full" size="lg" onClick={closeCart} asChild>
-                <Link to="/cart">View bag</Link>
+                <Link to="/cart">{t('nav.viewBag')}</Link>
               </Button>
             </div>
           </div>

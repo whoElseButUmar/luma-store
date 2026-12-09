@@ -2,19 +2,22 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/features/cart/cart-context';
+import { useLanguage } from '@/features/language/language-context';
+import { LanguageSwitcher } from '@/components/layout/language-switcher';
 import { cn } from '@/lib/utils';
 
 const navigationItems = [
-  { label: 'New In', to: '/shop?tag=new' },
-  { label: 'Shop', to: '/shop' },
-  { label: 'Dresses', to: '/shop?category=dresses' },
-  { label: 'Shoes', to: '/shop?category=shoes' },
-  { label: 'Bags', to: '/shop?category=bags' },
-  { label: 'About', to: '/about' },
-];
+  { key: 'nav.newIn', to: '/shop?tag=new' },
+  { key: 'nav.shop', to: '/shop' },
+  { key: 'nav.dresses', to: '/shop?category=dresses' },
+  { key: 'nav.shoes', to: '/shop?category=shoes' },
+  { key: 'nav.bags', to: '/shop?category=bags' },
+  { key: 'nav.about', to: '/about' },
+] as const;
 
 export function Header() {
   const { cartCount, wishlistIds, openCart } = useCart();
+  const { t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
@@ -24,7 +27,7 @@ export function Header() {
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 lg:hidden"
-            aria-label="Open menu"
+            aria-label={t('nav.menu')}
             onClick={() => {
               setIsMobileMenuOpen(true);
             }}
@@ -32,7 +35,7 @@ export function Header() {
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link to="/" className="flex items-center gap-2" aria-label="LUMA home">
+          <Link to="/" className="flex items-center gap-2" aria-label={t('nav.home')}>
             <span className="text-[28px] font-semibold tracking-[-0.04em] text-[#111111]">
               LUMA
             </span>
@@ -42,7 +45,7 @@ export function Header() {
             {navigationItems.map((item) => {
               return (
                 <NavLink
-                  key={item.label}
+                  key={item.key}
                   to={item.to}
                   className={({ isActive }) => {
                     return cn(
@@ -51,17 +54,20 @@ export function Header() {
                     );
                   }}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </NavLink>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            <div className="hidden md:block">
+              <LanguageSwitcher />
+            </div>
             <Link
               to="/shop"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-              aria-label="Search products"
+              aria-label={t('nav.search')}
             >
               <Search className="h-5 w-5" />
             </Link>
@@ -69,7 +75,7 @@ export function Header() {
             <Link
               to="/wishlist"
               className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-              aria-label="Wishlist"
+              aria-label={t('nav.wishlist')}
             >
               <Heart className="h-5 w-5" />
               {wishlistIds.length > 0 ? (
@@ -82,7 +88,7 @@ export function Header() {
             <button
               type="button"
               className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-              aria-label="Open cart"
+              aria-label={t('nav.cart')}
               onClick={openCart}
             >
               <ShoppingBag className="h-5 w-5" />
@@ -106,7 +112,7 @@ export function Header() {
               <button
                 type="button"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-                aria-label="Close menu"
+                aria-label={t('nav.closeMenu')}
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                 }}
@@ -116,17 +122,20 @@ export function Header() {
             </div>
           </div>
           <nav className="container-page flex flex-col gap-1 bg-white py-8" aria-label="Mobile navigation">
+            <div className="mb-4 md:hidden">
+              <LanguageSwitcher />
+            </div>
             {navigationItems.map((item) => {
               return (
                 <Link
-                  key={item.label}
+                  key={item.key}
                   to={item.to}
                   className="rounded-xl px-2 py-4 text-lg font-medium text-[#111111] transition-colors hover:bg-[#f7f7f7]"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                   }}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               );
             })}
@@ -138,7 +147,7 @@ export function Header() {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Wishlist
+                {t('nav.wishlist')}
               </Link>
               <Link
                 to="/cart"
@@ -147,7 +156,7 @@ export function Header() {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                View bag
+                {t('nav.viewBag')}
               </Link>
             </div>
           </nav>
