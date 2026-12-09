@@ -4,6 +4,7 @@ import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/features/cart/cart-context';
 import { useLanguage } from '@/features/language/language-context';
 import { LanguageSwitcher } from '@/components/layout/language-switcher';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { cn } from '@/lib/utils';
 
 const navigationItems = [
@@ -64,6 +65,7 @@ export function Header() {
             <div className="hidden md:block">
               <LanguageSwitcher />
             </div>
+            <ThemeToggle />
             <Link
               to="/shop"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"

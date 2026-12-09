@@ -35,7 +35,7 @@ export function CartDrawer() {
             <p className="text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-zinc-100">{t('cart.yourBag')}</p>
             <p className="mt-1 text-sm text-[#666666] dark:text-zinc-400">
               {cartItems.length === 0
-                ? 'Your bag is empty.'
+                ? t('cart.emptyTitle')
                 : `${cartItems.length} ${cartItems.length === 1 ? t('shop.product') : t('shop.products')}`}
             </p>
           </div>
@@ -57,7 +57,7 @@ export function CartDrawer() {
               </div>
               <p className="mt-5 text-lg font-medium text-[#111111]">{t('cart.emptyTitle')}</p>
               <p className="mt-2 max-w-[260px] text-sm leading-6 text-[#666666]">
-                Discover something you love and it will show up here.
+                {t('cart.emptyText')}
               </p>
               <Button className="mt-6" onClick={closeCart} asChild>
                 <Link to="/shop">{t('cart.continueShopping')}</Link>
@@ -116,7 +116,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-                            aria-label="Decrease quantity"
+                            aria-label={t('product.quantity') + ' -'}
                             onClick={() => {
                               updateQuantity(item.lineId, item.quantity - 1);
                             }}
@@ -129,7 +129,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
-                            aria-label="Increase quantity"
+                            aria-label={t('product.quantity') + ' +'}
                             onClick={() => {
                               updateQuantity(item.lineId, item.quantity + 1);
                             }}
@@ -158,11 +158,11 @@ export function CartDrawer() {
               </span>
             </div>
             <p className="mt-2 text-xs leading-5 text-[#777777]">
-              Shipping is calculated at checkout. You will confirm the order on WhatsApp.
+              {t('cart.shippingNote')}
             </p>
             <div className="mt-5 flex flex-col gap-3">
               <Button className="w-full" size="lg" onClick={closeCart} asChild>
-                <Link to="/checkout">Confirm on WhatsApp</Link>
+                <Link to="/checkout">{t('checkout.whatsapp')}</Link>
               </Button>
               <Button variant="outline" className="w-full" size="lg" onClick={closeCart} asChild>
                 <Link to="/cart">{t('nav.viewBag')}</Link>

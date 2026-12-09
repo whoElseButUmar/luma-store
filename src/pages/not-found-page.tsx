@@ -13,7 +13,7 @@ export function NotFoundPage() {
         Page not found.
       </h1>
       <p className="mx-auto mt-5 max-w-[420px] text-base leading-8 text-[#666666]">
-        The page you’re looking for doesn’t exist or may have been moved.
+        {t('notFound.text')}
       </p>
       <Button className="mt-10 rounded-full px-8" size="lg" asChild>
         <Link to="/">{t('notFound.goHome')}</Link>

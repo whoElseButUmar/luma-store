@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { useCart } from '@/features/cart/cart-context';
 import { products } from '@/features/products/catalog';
 import { formatPrice } from '@/lib/utils';
 import { saveOrder } from '@/features/orders/order-store';
+import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl } from '@/features/orders/whatsapp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/features/language/language-context';
 
 type CheckoutForm = {
   email: string;
@@ -31,13 +33,19 @@ const emptyForm: CheckoutForm = {
   phone: '',
 };
 
+type CompletedOrder = {
+  orderId: string;
+  whatsAppUrl: string;
+};
+
 export function CheckoutPage() {
+  const { t } = useLanguage();
   const { cartItems, cartSubtotalInCents, clearCart } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState<CheckoutForm>(emptyForm);
   const [errorMessage, setErrorMessage] = useState('');
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
-  const [completedOrderId, setCompletedOrderId] = useState<string | null>(null);
+  const [completedOrder, setCompletedOrder] = useState<CompletedOrder | null>(null);
 
   const shippingInCents = cartSubtotalInCents >= 10000 || cartSubtotalInCents === 0 ? 0 : 1500;
   const totalInCents = cartSubtotalInCents + shippingInCents;
@@ -55,7 +63,7 @@ export function CheckoutPage() {
     event.preventDefault();
 
     if (cartItems.length === 0) {
-      setErrorMessage('Your bag is empty. Add a product before checking out.');
+      setErrorMessage(t('checkout.emptyError'));
       return;
     }
 
@@ -68,7 +76,7 @@ export function CheckoutPage() {
       !form.postalCode ||
       !form.phone
     ) {
-      setErrorMessage('Please fill in all the required fields.');
+      setErrorMessage(t('checkout.fillRequired'));
       return;
     }
 
@@ -76,6 +84,43 @@ export function CheckoutPage() {
     setErrorMessage('');
 
     const orderId = `LUMA-${Date.now().toString().slice(-6)}`;
+
+    const orderLines = cartItems.flatMap((item) => {
+      const product = products.find((candidate) => {
+        return candidate.id === item.productId;
+      });
+
+      if (!product) {
+        return [];
+      }
+
+      return [
+        {
+          item,
+          product,
+        },
+      ];
+    });
+
+    const message = buildWhatsAppOrderMessage({
+      orderId,
+      customerDetails: {
+        firstName: form.firstName,
+        lastName: form.lastName,
+        phone: form.phone,
+        email: form.email,
+        address: form.address,
+        city: form.city,
+        postalCode: form.postalCode,
+        country: form.country,
+      },
+      orderLines,
+      subtotalInCents: cartSubtotalInCents,
+      shippingInCents,
+      totalInCents,
+    });
+
+    const whatsAppUrl = buildWhatsAppOrderUrl(message);
 
     saveOrder({
       id: orderId,
@@ -89,13 +134,16 @@ export function CheckoutPage() {
 
     window.setTimeout(() => {
       clearCart();
-      setCompletedOrderId(orderId);
+      setCompletedOrder({
+        orderId,
+        whatsAppUrl,
+      });
       setIsPlacingOrder(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 700);
+    }, 400);
   }
 
-  if (completedOrderId) {
+  if (completedOrder) {
     return (
       <div className="container-page py-20 md:py-28">
         <div className="mx-auto max-w-[640px] rounded-[32px] bg-[#faf9f7] px-6 py-14 text-center sm:px-10">
@@ -103,22 +151,34 @@ export function CheckoutPage() {
             <CheckCircle2 className="h-8 w-8" />
           </div>
           <p className="mt-6 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#666666]">
-            Order confirmed
+            Order ready to confirm
           </p>
           <h1 className="mt-4 text-[36px] font-semibold tracking-[-0.03em] text-[#111111]">
-            Thank you for your order.
+            One last step on WhatsApp.
           </h1>
-          <p className="mx-auto mt-5 max-w-[420px] text-base leading-8 text-[#666666]">
-            Your order <span className="font-medium text-[#111111]">{completedOrderId}</span> has been received. This is a demo checkout, so no real payment was taken.
+          <p className="mx-auto mt-5 max-w-[440px] text-base leading-8 text-[#666666]">
+            {t('checkout.readyText').replace('{orderId}', completedOrder.orderId)}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button className="rounded-full px-8" size="lg" asChild>
-              <Link to="/shop">Continue shopping</Link>
+              <a href={completedOrder.whatsAppUrl} target="_blank" rel="noreferrer">
+                <MessageCircle className="h-4 w-4" />
+                Confirm on WhatsApp
+              </a>
             </Button>
-            <Button variant="outline" className="rounded-full px-8" size="lg" onClick={() => navigate('/')}>
-              Go to home
+            <Button variant="outline" className="rounded-full px-8" size="lg" asChild>
+              <Link to="/shop">{t('checkout.continueShopping')}</Link>
             </Button>
           </div>
+          <button
+            type="button"
+            className="mt-6 text-sm text-[#666666] underline underline-offset-4 hover:text-[#111111]"
+            onClick={() => {
+              navigate('/');
+            }}
+          >
+            Go to home
+          </button>
         </div>
       </div>
     );
@@ -135,7 +195,7 @@ export function CheckoutPage() {
             Complete your order
           </h1>
           <p className="mt-5 max-w-[560px] text-base leading-8 text-[#666666]">
-            This is a demo checkout. No real payment is processed.
+            {t('checkout.completeHint')}
           </p>
         </div>
       </section>
@@ -149,7 +209,7 @@ export function CheckoutPage() {
               </h2>
               <div className="mt-6 grid gap-5">
                 <div className="grid gap-2">
-                  <Label htmlFor="email">Email address *</Label>
+                  <Label htmlFor="email">{t('checkout.email')}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -157,12 +217,12 @@ export function CheckoutPage() {
                     onChange={(event) => {
                       updateField('email', event.target.value);
                     }}
-                    placeholder="you@example.com"
+                    placeholder={t('checkout.emailPlaceholder')}
                     required
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="phone">Phone number *</Label>
+                  <Label htmlFor="phone">{t('checkout.phone')}</Label>
                   <Input
                     id="phone"
                     type="tel"
@@ -170,7 +230,7 @@ export function CheckoutPage() {
                     onChange={(event) => {
                       updateField('phone', event.target.value);
                     }}
-                    placeholder="+212 ..."
+                    placeholder={t('checkout.phonePlaceholder')}
                     required
                   />
                 </div>
@@ -183,7 +243,7 @@ export function CheckoutPage() {
               </h2>
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <Label htmlFor="firstName">First name *</Label>
+                  <Label htmlFor="firstName">{t('checkout.firstName')}</Label>
                   <Input
                     id="firstName"
                     value={form.firstName}
@@ -194,7 +254,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="lastName">Last name *</Label>
+                  <Label htmlFor="lastName">{t('checkout.lastName')}</Label>
                   <Input
                     id="lastName"
                     value={form.lastName}
@@ -205,19 +265,19 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="grid gap-2 sm:col-span-2">
-                  <Label htmlFor="address">Address *</Label>
+                  <Label htmlFor="address">{t('checkout.address')}</Label>
                   <Input
                     id="address"
                     value={form.address}
                     onChange={(event) => {
                       updateField('address', event.target.value);
                     }}
-                    placeholder="Street address"
+                    placeholder={t('checkout.addressPlaceholder')}
                     required
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="city">City *</Label>
+                  <Label htmlFor="city">{t('checkout.city')}</Label>
                   <Input
                     id="city"
                     value={form.city}
@@ -228,7 +288,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="postalCode">Postal code *</Label>
+                  <Label htmlFor="postalCode">{t('checkout.postalCode')}</Label>
                   <Input
                     id="postalCode"
                     value={form.postalCode}
@@ -239,7 +299,7 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="grid gap-2 sm:col-span-2">
-                  <Label htmlFor="country">Country</Label>
+                  <Label htmlFor="country">{t('checkout.country')}</Label>
                   <Input
                     id="country"
                     value={form.country}
@@ -252,11 +312,11 @@ export function CheckoutPage() {
             </div>
 
             <div className="border-t border-black/5 pt-10">
-              <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#111111]">Payment</h2>
+              <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#111111]">{t('checkout.whatsapp')}</h2>
               <div className="mt-6 rounded-2xl border border-black/10 bg-[#faf9f7] px-5 py-5">
-                <p className="text-sm font-medium text-[#111111]">Demo payment</p>
+                <p className="text-sm font-medium text-[#111111]">{t('checkout.noOnlinePayment')}</p>
                 <p className="mt-2 text-sm leading-7 text-[#666666]">
-                  No real payment is taken. Click “Place order” to simulate a successful checkout.
+                  {t('checkout.paymentText')}
                 </p>
               </div>
             </div>
@@ -273,7 +333,7 @@ export function CheckoutPage() {
               className="w-full rounded-full sm:w-auto sm:px-10"
               disabled={isPlacingOrder}
             >
-              {isPlacingOrder ? 'Placing order...' : 'Place order'}
+              {isPlacingOrder ? t('checkout.placingOrder') : t('checkout.placeOrder')}
             </Button>
           </form>
 
@@ -284,7 +344,7 @@ export function CheckoutPage() {
               </h2>
               <div className="mt-6 space-y-5">
                 {cartItems.length === 0 ? (
-                  <p className="text-sm text-[#666666]">Your bag is empty.</p>
+                  <p className="text-sm text-[#666666]">{t('checkout.emptyBag')}</p>
                 ) : (
                   cartItems.map((item) => {
                     const product = products.find((candidate) => {
@@ -309,7 +369,7 @@ export function CheckoutPage() {
                           <p className="mt-1 text-xs text-[#666666]">
                             {item.selectedColor} / {item.selectedSize}
                           </p>
-                          <p className="mt-1 text-xs text-[#666666]">Qty {item.quantity}</p>
+                          <p className="mt-1 text-xs text-[#666666]">{t('cart.quantity')}: {item.quantity}</p>
                         </div>
                         <p className="text-sm text-[#111111]">
                           {formatPrice(product.priceInCents * item.quantity)}
@@ -322,17 +382,17 @@ export function CheckoutPage() {
 
               <div className="mt-8 space-y-4 border-t border-black/5 pt-6">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#666666]">Subtotal</span>
+                  <span className="text-[#666666]">{t('cart.subtotal')}</span>
                   <span className="text-[#111111]">{formatPrice(cartSubtotalInCents)}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#666666]">Shipping</span>
+                  <span className="text-[#666666]">{t('cart.shipping')}</span>
                   <span className="text-[#111111]">
                     {shippingInCents === 0 ? 'Free' : formatPrice(shippingInCents)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-t border-black/5 pt-4">
-                  <span className="text-base font-medium text-[#111111]">Total</span>
+                  <span className="text-base font-medium text-[#111111]">{t('cart.total')}</span>
                   <span className="text-xl font-semibold text-[#111111]">
                     {formatPrice(totalInCents)}
                   </span>

@@ -1,18 +1,19 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import type { LanguageCode, LanguageOption } from './types';
-import { getTranslation, languageOptions } from './translations';
-import { readStoredLanguage, writeStoredLanguage } from './language-store';
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import type { LanguageCode, LanguageOption } from "./types";
+import { getTranslation, languageOptions } from "./translations";
+import { readStoredLanguage, writeStoredLanguage } from "./language-store";
 
 type LanguageContextValue = {
   language: LanguageCode;
-  direction: 'ltr' | 'rtl';
+  direction: "ltr" | "rtl";
   options: LanguageOption[];
   setLanguage: (language: LanguageCode) => void;
   t: (key: string) => string;
 };
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
-
+const LanguageContext = createContext<LanguageContextValue | undefined>(
+  undefined,
+);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<LanguageCode>(() => {
     return readStoredLanguage();
@@ -25,7 +26,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return option.code === language;
     });
 
-    const direction = selectedOption ? selectedOption.direction : 'ltr';
+    const direction = selectedOption ? selectedOption.direction : "ltr";
 
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
@@ -36,7 +37,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       return option.code === language;
     });
 
-    const direction = selectedOption ? selectedOption.direction : 'ltr';
+    const direction = selectedOption ? selectedOption.direction : "ltr";
 
     return {
       language,
@@ -51,14 +52,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     };
   }, [language]);
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 export function useLanguage(): LanguageContextValue {
   const context = useContext(LanguageContext);
-
   if (!context) {
-    throw new Error('useLanguage must be used inside LanguageProvider.');
+    throw new Error("useLanguage must be used inside LanguageProvider.");
   }
 
   return context;

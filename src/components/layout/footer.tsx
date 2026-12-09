@@ -41,12 +41,12 @@ export function Footer() {
           <div>
             <p className="text-[30px] font-semibold tracking-[-0.04em] text-[#111111] dark:text-zinc-100">LUMA</p>
             <p className="mt-4 max-w-[320px] text-sm leading-7 text-[#666666] dark:text-zinc-400">
-              Modern essentials for women. Thoughtful pieces, clean design, and everyday comfort.
+              {t('footer.brandText')}
             </p>
             <div className="mt-8">
-              <p className="text-sm font-medium text-[#111111] dark:text-zinc-100">Join our newsletter</p>
+              <p className="text-sm font-medium text-[#111111] dark:text-zinc-100">{t('footer.newsletterTitle')}</p>
               <p className="mt-2 text-sm text-[#666666] dark:text-zinc-400">
-                Get 10% off your first order and early access to new arrivals.
+                {t('footer.newsletterText')}
               </p>
               <form
                 className="mt-4 flex max-w-[360px] gap-2"

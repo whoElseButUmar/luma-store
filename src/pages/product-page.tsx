@@ -315,8 +315,8 @@ export function ProductPage() {
             <div className="flex gap-3">
               <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#111111]" />
               <div>
-                <p className="text-sm font-medium text-[#111111]">Confirm on WhatsApp</p>
-                <p className="mt-1 text-sm text-[#666666]">No online payment here. You place the order and confirm it with us on WhatsApp.</p>
+                <p className="text-sm font-medium text-[#111111]">{t('checkout.whatsapp')}</p>
+                <p className="mt-1 text-sm text-[#666666]">{t('checkout.paymentText')}</p>
               </div>
             </div>
           </div>

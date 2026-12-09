@@ -2,41 +2,19 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '@/features/language/language-context';
 
-const faqs = [
-  {
-    question: 'Do you ship internationally?',
-    answer:
-      'Yes. We ship to many countries. Shipping costs and delivery times are shown at checkout based on your location.',
-  },
-  {
-    question: 'How long does delivery take?',
-    answer:
-      'Orders are usually processed within 1–2 business days. Delivery typically takes 3–7 business days depending on your location.',
-  },
-  {
-    question: 'What is your return policy?',
-    answer:
-      'You can return items within 30 days of delivery. Items must be unworn, unwashed, and in their original condition. Once we receive your return, we’ll process your refund.',
-  },
-  {
-    question: 'How do I choose the right size?',
-    answer:
-      'Each product page includes available sizes. If you are between sizes, we usually recommend sizing up for a more relaxed fit. You can also contact us for help before ordering.',
-  },
-  {
-    question: 'Is this a real store?',
-    answer:
-      'This is a demo storefront built to showcase a modern shopping experience. The checkout does not process real payments and no real orders are shipped.',
-  },
-  {
-    question: 'How can I contact you?',
-    answer:
-      'You can reach us through the contact page. We do our best to respond within 24 hours on business days.',
-  },
+const faqItems = [
+  { questionKey: 'faq.q1', answerKey: 'faq.a1' },
+  { questionKey: 'faq.q2', answerKey: 'faq.a2' },
+  { questionKey: 'faq.q3', answerKey: 'faq.a3' },
+  { questionKey: 'faq.q4', answerKey: 'faq.a4' },
+  { questionKey: 'faq.orderQuestion', answerKey: 'faq.orderAnswer' },
+  { questionKey: 'faq.q6', answerKey: 'faq.a6' },
 ];
 
 export function FaqPage() {
+  const { t } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
@@ -57,7 +35,7 @@ export function FaqPage() {
 
       <div className="container-page grid gap-12 pt-10 md:pt-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="text-sm font-semibold text-[#111111]">Still have a question?</p>
+          <p className="text-sm font-semibold text-[#111111]">{t('faq.stillQuestion')}</p>
           <p className="mt-3 text-sm leading-7 text-[#666666]">
             Can’t find what you’re looking for? Our team will be happy to help.
           </p>
@@ -70,11 +48,11 @@ export function FaqPage() {
         </div>
 
         <div className="divide-y divide-black/5 border-y border-black/5">
-          {faqs.map((faq, index) => {
+          {faqItems.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (
-              <div key={faq.question}>
+              <div key={faq.questionKey}>
                 <button
                   type="button"
                   className="flex w-full items-center justify-between gap-6 py-6 text-left"
@@ -89,7 +67,7 @@ export function FaqPage() {
                   }}
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base font-medium text-[#111111]">{faq.question}</span>
+                  <span className="text-base font-medium text-[#111111]">{t(faq.questionKey)}</span>
                   <ChevronDown
                     className={cn(
                       'h-5 w-5 flex-shrink-0 text-[#666666] transition-transform duration-200',
@@ -99,7 +77,7 @@ export function FaqPage() {
                 </button>
                 {isOpen ? (
                   <p className="max-w-[680px] pb-6 text-sm leading-7 text-[#666666]">
-                    {faq.answer}
+                    {t(faq.answerKey)}
                   </p>
                 ) : null}
               </div>
