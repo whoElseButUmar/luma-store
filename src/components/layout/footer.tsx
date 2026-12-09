@@ -59,7 +59,7 @@ export function Footer() {
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#111111] px-5 text-sm font-medium text-white transition-colors hover:bg-black/85"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-[#111111] px-5 text-sm font-medium text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
                 >
                   Join
                 </button>

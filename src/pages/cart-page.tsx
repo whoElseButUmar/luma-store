@@ -101,10 +101,10 @@ export function CartPage() {
                       </div>
 
                       <div className="flex items-center justify-between md:justify-start">
-                        <div className="inline-flex items-center rounded-full border border-black/10">
+                        <div className="inline-flex items-center rounded-full border border-black/15 bg-white p-1">
                           <button
                             type="button"
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
                             aria-label="Decrease quantity"
                             onClick={() => {
                               updateQuantity(item.lineId, item.quantity - 1);
@@ -112,12 +112,12 @@ export function CartPage() {
                           >
                             <Minus className="h-4 w-4" />
                           </button>
-                          <span className="w-8 text-center text-sm text-[#111111]">
+                          <span className="min-w-8 px-2 text-center text-sm font-medium text-[#111111]">
                             {item.quantity}
                           </span>
                           <button
                             type="button"
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
                             aria-label="Increase quantity"
                             onClick={() => {
                               updateQuantity(item.lineId, item.quantity + 1);

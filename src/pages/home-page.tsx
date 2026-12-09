@@ -321,7 +321,7 @@ export function HomePage() {
               />
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#111111] transition-colors hover:bg-white/90"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#111111] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40"
               >
                 Subscribe
               </button>

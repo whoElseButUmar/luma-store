@@ -184,16 +184,24 @@ export function ProductPage() {
                     <button
                       key={color}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => {
                         setSelectedColor(color);
                       }}
                       className={cn(
-                        'rounded-full border px-4 py-2 text-sm transition-colors',
+                        'inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2',
                         isSelected
-                          ? 'border-[#111111] bg-[#111111] text-white'
-                          : 'border-black/10 text-[#555555] hover:border-black/30 hover:text-[#111111]',
+                          ? 'border-[#111111] bg-[#111111] text-white shadow-sm'
+                          : 'border-black/15 bg-white text-[#333333] hover:border-[#111111] hover:text-[#111111]',
                       )}
                     >
+                      <span
+                        className={cn(
+                          'inline-block h-2.5 w-2.5 rounded-full border',
+                          isSelected ? 'border-white bg-white' : 'border-black/20 bg-transparent',
+                        )}
+                        aria-hidden="true"
+                      />
                       {color}
                     </button>
                   );
@@ -216,15 +224,16 @@ export function ProductPage() {
                     <button
                       key={size}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => {
                         setSelectedSize(size);
                         setSizeError('');
                       }}
                       className={cn(
-                        'min-w-[52px] rounded-full border px-4 py-2 text-sm transition-colors',
+                        'min-w-[56px] rounded-full border px-4 py-2.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2',
                         isSelected
-                          ? 'border-[#111111] bg-[#111111] text-white'
-                          : 'border-black/10 text-[#555555] hover:border-black/30 hover:text-[#111111]',
+                          ? 'border-[#111111] bg-[#111111] text-white shadow-sm'
+                          : 'border-black/15 bg-white text-[#333333] hover:border-[#111111] hover:text-[#111111]',
                       )}
                     >
                       {size}
@@ -232,16 +241,17 @@ export function ProductPage() {
                   );
                 })}
               </div>
-              {sizeError ? <p className="mt-3 text-sm text-[#c24141]">{sizeError}</p> : null}
+              {sizeError ? <p className="mt-3 text-sm font-medium text-[#c24141]">{sizeError}</p> : null}
             </div>
 
             <div>
               <p className="text-sm font-medium text-[#111111]">Quantity</p>
-              <div className="mt-3 inline-flex items-center rounded-full border border-black/10">
+              <div className="mt-3 inline-flex items-center rounded-full border border-black/15 bg-white p-1">
                 <button
                   type="button"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-black/5"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 disabled:opacity-40"
                   aria-label="Decrease quantity"
+                  disabled={quantity <= 1}
                   onClick={() => {
                     setQuantity((currentQuantity) => {
                       return Math.max(1, currentQuantity - 1);
@@ -250,10 +260,10 @@ export function ProductPage() {
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="w-10 text-center text-sm text-[#111111]">{quantity}</span>
+                <span className="min-w-10 px-2 text-center text-sm font-medium text-[#111111]" aria-live="polite">{quantity}</span>
                 <button
                   type="button"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-black/5"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#f5f5f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
                   aria-label="Increase quantity"
                   onClick={() => {
                     setQuantity((currentQuantity) => {

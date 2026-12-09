@@ -204,11 +204,12 @@ export function ShopPage() {
                       onClick={() => {
                         updateParam('category', option.value);
                       }}
+                      aria-pressed={isActive}
                       className={cn(
-                        'flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors',
+                        'flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2',
                         isActive
                           ? 'bg-[#111111] text-white'
-                          : 'text-[#555555] hover:bg-black/[0.04] hover:text-[#111111]',
+                          : 'bg-transparent text-[#444444] hover:bg-black/[0.04] hover:text-[#111111]',
                       )}
                     >
                       <span>{option.label}</span>
@@ -244,7 +245,7 @@ export function ShopPage() {
                 </p>
                 <button
                   type="button"
-                  className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-medium text-white hover:bg-black/85"
+                  className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-medium text-white transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
                   onClick={clearFilters}
                 >
                   Clear filters
